@@ -1,0 +1,43 @@
+# Environments
+.env
+.env.local
+
+# Virtual Envs
+backend/.venv/
+.venv/
+venv/
+env/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Node
+frontend/node_modules/
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/build/
+.next/
+
+# Databases & Vector Stores
+backend/cortex.db
+backend/chroma_data/
+chroma_data/
+
+# User Data
+backend/data/
+data/
+
+# ML Models
+backend/models/
+models/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
