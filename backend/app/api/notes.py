@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.core.database import get_db
 from app.models.models import Note, Recording
-from app.schemas.schemas import NoteResponse
+from app.schemas.schemas import NoteResponse, NoteUpdate
 from app.services.ai_service import generate_note_content
 from app.core.config import settings
 from typing import List
@@ -79,6 +79,47 @@ async def generate_note(recording_id: int, db: AsyncSession = Depends(get_db)):
             print(f"[RAG] Note {note.id} 임베딩 완료")
     except Exception as rag_err:
         print(f"[RAG] Note 임베딩 실패 (무시): {rag_err}")
+
+    return note
+
+
+@router.patch("/{note_id}", response_model=NoteResponse)
+async def update_note(note_id: int, req: NoteUpdate, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Note).where(Note.id == note_id))
+    note = result.scalar_one_or_none()
+    if not note:
+        raise HTTPException(status_code=404, detail="노트를 찾을 수 없습니다.")
+    
+    old_title = note.title
+    note.title = req.title
+    
+    # 노트 내용(content)의 첫 줄이 제목일 경우 함께 업데이트
+    content_lines = note.content.split("\n")
+    if content_lines and content_lines[0].startswith("# 📝"):
+        content_lines[0] = f"# 📝 {req.title}"
+        note.content = "\n".join(content_lines)
+
+    await db.commit()
+    await db.refresh(note)
+
+    # RAG: 벡터 DB의 내용과 제목 메타데이터 모두 업데이트 (내용이 바뀌었으므로 add_document 호출)
+    try:
+        from app.services.rag_service import add_document, generate_doc_id
+        from app.core.config import settings as rag_settings
+        if rag_settings.RAG_ENABLED:
+            doc_id = generate_doc_id("note", note.id)
+            await add_document(
+                doc_id=doc_id,
+                text=note.content,
+                metadata={
+                    "title": note.title,
+                    "source_type": "note",
+                    "source_id": str(note.id),
+                },
+            )
+            print(f"[RAG] Note {note.id} 내용 및 메타데이터 업데이트 완료")
+    except Exception as rag_err:
+        print(f"[RAG] Note 업데이트 실패: {rag_err}")
 
     return note
 

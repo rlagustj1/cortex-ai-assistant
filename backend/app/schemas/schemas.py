@@ -4,8 +4,14 @@ from datetime import datetime
 
 
 # Chat
+class SelectedSource(BaseModel):
+    id: int
+    title: str
+    source_type: str # recording / note
+
 class ChatRequest(BaseModel):
     message: str
+    selected_sources: Optional[List[SelectedSource]] = None
 
 
 class ChatSourceInfo(BaseModel):
@@ -57,6 +63,10 @@ class RecordingResponse(BaseModel):
         from_attributes = True
 
 
+class RecordingUpdate(BaseModel):
+    original_name: str
+
+
 # Note
 class NoteCreate(BaseModel):
     title: str
@@ -75,6 +85,10 @@ class NoteResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class NoteUpdate(BaseModel):
+    title: str
 
 
 # Task

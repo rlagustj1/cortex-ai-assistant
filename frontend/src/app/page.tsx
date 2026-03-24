@@ -20,6 +20,8 @@ import {
   generateNote,
   deleteNote,
   exportNoteToNotion,
+  updateNote,
+  updateRecording,
   connectTaskWebSocket,
 } from "@/lib/api";
 import type { ChatMessage, Schedule, TaskItem, Recording, Note } from "@/lib/api";
@@ -34,6 +36,9 @@ import {
   Calendar,
   BookOpen,
   Trash2,
+  Pencil,
+  Check,
+  X,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import MermaidGraph from "@/components/MermaidGraph";
@@ -197,6 +202,12 @@ export default function Dashboard() {
   const [isNotionExporting, setIsNotionExporting] = useState(false);
   const [currentPlaybackTime, setCurrentPlaybackTime] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1);
+  
+  // Renaming state
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingType, setEditingType] = useState<"recording" | "note" | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+
   const audioRef = useRef<HTMLAudioElement>(null);
   const noteRef = useRef<HTMLDivElement>(null);
 
@@ -303,11 +314,11 @@ export default function Dashboard() {
   }, []);
 
   // Chat
-  const handleSendMessage = useCallback(async (message: string) => {
+  const handleSendMessage = useCallback(async (message: string, selectedSources?: any[]) => {
     setChatMessages((prev) => [...prev, { role: "user", content: message }]);
     setChatLoading(true);
     try {
-      const response = await sendChatMessage(message);
+      const response = await sendChatMessage(message, selectedSources);
       setChatMessages((prev) => [...prev, response]);
       // Refresh schedules if schedule action
       if (response.action === "add_schedule") {
@@ -382,6 +393,32 @@ export default function Dashboard() {
     }
   };
 
+  const handleRenameRecording = async (id: number, newName: string) => {
+    try {
+      await updateRecording(id, newName);
+      setRecordings(prev => prev.map(r => r.id === id ? { ...r, original_name: newName } : r));
+      if (selectedRecording?.id === id) {
+        setSelectedRecording({ ...selectedRecording, original_name: newName });
+      }
+      setEditingId(null);
+    } catch (error) {
+      console.error("녹음 이름 변경 실패:", error);
+    }
+  };
+
+  const handleRenameNote = async (id: number, newTitle: string) => {
+    try {
+      await updateNote(id, newTitle);
+      setNotes(prev => prev.map(n => n.id === id ? { ...n, title: newTitle } : n));
+      if (selectedNote?.id === id) {
+        setSelectedNote({ ...selectedNote, title: newTitle });
+      }
+      setEditingId(null);
+    } catch (error) {
+      console.error("노트 이름 변경 실패:", error);
+    }
+  };
+
   // Stats
   const totalSchedules = schedules.length;
   const upcomingSchedules = schedules.filter((s) => (s.d_day ?? -1) >= 0).length;
@@ -405,6 +442,8 @@ export default function Dashboard() {
               messages={chatMessages}
               onSendMessage={handleSendMessage}
               isLoading={chatLoading}
+              recordings={recordings}
+              notes={notes}
               fullScreen
             />
           </div>
@@ -718,9 +757,45 @@ export default function Dashboard() {
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: 1 }}>
                         <Mic size={18} color="var(--accent-primary)" />
-                        <span style={{ fontWeight: 600, fontSize: "14px" }}>{rec.original_name}</span>
+                        {editingId === rec.id && editingType === "recording" ? (
+                          <div style={{ display: "flex", gap: "6px", flex: 1 }} onClick={(e) => e.stopPropagation()}>
+                            <input
+                              autoFocus
+                              type="text"
+                              value={editTitle}
+                              onChange={(e) => setEditTitle(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") handleRenameRecording(rec.id, editTitle);
+                                if (e.key === "Escape") setEditingId(null);
+                              }}
+                              className="glass-input"
+                              style={{ padding: "4px 8px", fontSize: "13px", height: "30px", flex: 1 }}
+                            />
+                            <button onClick={() => handleRenameRecording(rec.id, editTitle)} className="icon-btn success">
+                              <Check size={14} />
+                            </button>
+                            <button onClick={() => setEditingId(null)} className="icon-btn">
+                              <X size={14} />
+                            </button>
+                          </div>
+                        ) : (
+                          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                            <span style={{ fontWeight: 600, fontSize: "14px" }}>{rec.original_name}</span>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setEditingId(rec.id);
+                                setEditingType("recording");
+                                setEditTitle(rec.original_name);
+                              }}
+                              style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", padding: "4px" }}
+                            >
+                              <Pencil size={12} />
+                            </button>
+                          </div>
+                        )}
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                         <div 
@@ -880,10 +955,46 @@ export default function Dashboard() {
                     onMouseOut={(e) => (e.currentTarget.style.transform = "none")}
                   >
                     <div>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "12px" }}>
-                        <h3 style={{ fontSize: "16px", fontWeight: 700, lineHeight: 1.4, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                          {note.title}
-                        </h3>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "12px", width: "100%" }}>
+                        {editingId === note.id && editingType === "note" ? (
+                          <div style={{ display: "flex", gap: "6px", width: "100%" }} onClick={(e) => e.stopPropagation()}>
+                            <input
+                              autoFocus
+                              type="text"
+                              value={editTitle}
+                              onChange={(e) => setEditTitle(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") handleRenameNote(note.id, editTitle);
+                                if (e.key === "Escape") setEditingId(null);
+                              }}
+                              className="glass-input"
+                              style={{ padding: "4px 8px", fontSize: "13px", height: "30px", flex: 1 }}
+                            />
+                            <button onClick={() => handleRenameNote(note.id, editTitle)} className="icon-btn success">
+                              <Check size={14} />
+                            </button>
+                            <button onClick={() => setEditingId(null)} className="icon-btn">
+                              <X size={14} />
+                            </button>
+                          </div>
+                        ) : (
+                          <div style={{ display: "flex", alignItems: "center", gap: "8px", width: "100%" }}>
+                            <h3 style={{ fontSize: "16px", fontWeight: 700, lineHeight: 1.4, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", flex: 1 }}>
+                              {note.title}
+                            </h3>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setEditingId(note.id);
+                                setEditingType("note");
+                                setEditTitle(note.title);
+                              }}
+                              style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", padding: "4px" }}
+                            >
+                              <Pencil size={12} />
+                            </button>
+                          </div>
+                        )}
                       </div>
                       <p style={{ fontSize: "13px", color: "var(--text-secondary)", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                         {note.content.replace(/#+\s/g, "").substring(0, 100)}...
@@ -1008,6 +1119,8 @@ export default function Dashboard() {
                   messages={chatMessages}
                   onSendMessage={handleSendMessage}
                   isLoading={chatLoading}
+                  recordings={recordings}
+                  notes={notes}
                 />
               </div>
               <div className="fade-in fade-in-delay-5">

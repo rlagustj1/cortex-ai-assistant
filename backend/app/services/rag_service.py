@@ -207,6 +207,27 @@ async def delete_document(doc_id: str):
         pass
 
 
+async def update_document_metadata(doc_id: str, new_metadata: dict):
+    """특정 doc_id에 해당하는 모든 청크의 메타데이터를 업데이트"""
+    collection = _get_collection()
+    
+    try:
+        existing = collection.get(where={"doc_id": doc_id}, include=["metadatas"])
+        if existing and existing["ids"] and existing["metadatas"]:
+            updated_metadatas = []
+            for meta in existing["metadatas"]:
+                # 기존 메타데이터에 새로운 메타데이터를 덮어씌움
+                updated_metadatas.append({**meta, **new_metadata})
+            
+            collection.update(
+                ids=existing["ids"],
+                metadatas=updated_metadatas
+            )
+            print(f"[RAG] Document {doc_id} metadata updated")
+    except Exception as e:
+        print(f"[RAG] Document metadata update failed: {e}")
+
+
 def get_all_documents() -> list[dict]:
     """저장된 전체 문서 메타데이터 목록 (중복 doc_id 제거)"""
     collection = _get_collection()

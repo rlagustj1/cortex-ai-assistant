@@ -2,6 +2,7 @@ import json
 from openai import AsyncOpenAI
 from app.core.config import settings
 from datetime import datetime
+from sqlalchemy import select
 
 client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
 
@@ -28,32 +29,61 @@ def get_system_prompt() -> str:
     return SYSTEM_PROMPT_TEMPLATE.format(today=datetime.now().strftime("%Y-%m-%d"))
 
 
-async def chat_with_ai(message: str, history: list = None) -> dict:
+async def chat_with_ai(message: str, history: list = None, selected_sources: list = None) -> dict:
     """AI와 채팅하고 의도를 분석하여 응답 반환 (RAG 컨텍스트 포함)"""
 
-    # 1. RAG 검색: 사용자 메시지로 관련 문서 검색
-    rag_context = ""
+    # 1. RAG 검색 및 선택된 소스 처리
+    rag_context_list = []
     sources = []
+    
+    # 1-1. 사용자가 명시적으로 선택한 소스가 있는 경우
+    if selected_sources:
+        from app.core.database import async_session
+        from app.models.models import Recording, Note
+        async with async_session() as db:
+            for src in selected_sources:
+                content = ""
+                title = src.get("title", "알 수 없는 자료")
+                stype = src.get("source_type")
+                sid = src.get("id")
+                
+                try:
+                    if stype == "recording":
+                        res = await db.execute(select(Recording).where(Recording.id == sid))
+                        obj = res.scalar_one_or_none()
+                        if obj:
+                            content = obj.summary or obj.transcript or ""
+                    elif stype == "note":
+                        res = await db.execute(select(Note).where(Note.id == sid))
+                        obj = res.scalar_one_or_none()
+                        if obj:
+                            content = obj.content or ""
+                    
+                    if content:
+                        rag_context_list.append(f"[선택된 자료: {title}]\n{content}")
+                        sources.append({"title": title, "source_type": stype})
+                except Exception as e:
+                    print(f"[RAG] 선택 자료 로드 실패: {e}")
+
+    # 1-2. 일반 RAG 검색 (선택 자료가 없을 때 또는 추가 보충용)
     if settings.RAG_ENABLED:
         try:
             from app.services.rag_service import search_similar
             results = await search_similar(message, top_k=settings.RAG_TOP_K)
             if results:
-                rag_context = "\n\n---\n\n".join(
-                    [f"[출처: {r['title']}]\n{r['text']}" for r in results]
-                )
-                # 중복 제거된 출처 목록
-                seen = set()
                 for r in results:
+                    # 이미 선택된 자료와 중복되지 않게 추가
                     key = f"{r['title']}_{r['source_type']}"
-                    if key not in seen:
-                        seen.add(key)
+                    if not any(f"{s['title']}_{s['source_type']}" == key for s in sources):
+                        rag_context_list.append(f"[출처: {r['title']}]\n{r['text']}")
                         sources.append({
                             "title": r["title"],
                             "source_type": r["source_type"],
                         })
         except Exception as e:
             print(f"[RAG] 검색 오류 (무시하고 진행): {e}")
+
+    rag_context = "\n\n---\n\n".join(rag_context_list)
 
     messages = [{"role": "system", "content": get_system_prompt()}]
 

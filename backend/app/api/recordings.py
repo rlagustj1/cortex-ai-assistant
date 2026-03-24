@@ -8,7 +8,7 @@ from sqlalchemy import select
 from app.core.database import get_db
 from app.core.config import settings
 from app.models.models import Recording
-from app.schemas.schemas import RecordingResponse
+from app.schemas.schemas import RecordingResponse, RecordingUpdate
 from app.services.ai_service import summarize_transcript
 from app.services.task_queue import create_task, update_task
 from typing import List, Optional
@@ -19,13 +19,12 @@ router = APIRouter(prefix="/api/recordings", tags=["recordings"])
 
 async def process_recording(recording_id: int, file_path: str, task_id: int, material_path: Optional[str] = None):
     """백그라운드에서 녹음 파일 처리 (및 보충 자료 분석)"""
-    from app.core.database import async_session
-    from app.services.material_parser import extract_text_from_material
-    from app.services.ai_service import client
-
-    update_task(task_id, status="running", progress=10)
-
     try:
+        from app.core.database import async_session
+        from app.services.material_parser import extract_text_from_material
+        from app.services.ai_service import client
+        
+        update_task(task_id, status="running", progress=10)
         # 로컬 Whisper V3 Large로 음성 → 텍스트 (GPU 가속 활용)
         from app.services.local_ai_service import transcribe_with_local_whisper
         
@@ -204,6 +203,75 @@ async def get_recording_audio(recording_id: int, db: AsyncSession = Depends(get_
         raise HTTPException(status_code=404, detail="파일이 존재하지 않습니다")
         
     return FileResponse(file_path)
+
+
+@router.patch("/{recording_id}", response_model=RecordingResponse)
+async def update_recording(recording_id: int, req: RecordingUpdate, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Recording).where(Recording.id == recording_id))
+    r = result.scalar_one_or_none()
+    if not r:
+        raise HTTPException(status_code=404, detail="녹음을 찾을 수 없습니다")
+    
+    old_name = r.original_name
+    r.original_name = req.original_name
+    
+    # RAG: 벡터 DB의 제목 메타데이터도 업데이트
+    try:
+        from app.services.rag_service import update_document_metadata, generate_doc_id, add_document
+        from app.core.config import settings as rag_settings
+        from app.models.models import Note
+        
+        if rag_settings.RAG_ENABLED:
+            doc_id = generate_doc_id("recording", r.id)
+            await update_document_metadata(doc_id, {"title": r.original_name})
+            
+            # 연관된 노션/학습 노트 내용도 함께 업데이트 시도 (AI 인식 일관성 유지)
+            note_result = await db.execute(
+                select(Note).where(Note.source_type == "recording", Note.source_id == r.id)
+            )
+            notes = note_result.scalars().all()
+            for note in notes:
+                # 노트 제목 업데이트
+                old_note_title = note.title
+                new_note_title = note.title.replace(old_name, req.original_name)
+                note.title = new_note_title
+                
+                # 노트 내용(첫 줄) 업데이트
+                content_lines = note.content.split("\n")
+                if content_lines and content_lines[0].startswith("# 📝"):
+                    content_lines[0] = f"# 📝 {new_note_title}"
+                    note.content = "\n".join(content_lines)
+                
+                # 노트 RAG 업데이트 (내용이 바뀌었으므로 재임베딩)
+                note_doc_id = generate_doc_id("note", note.id)
+                await add_document(
+                    doc_id=note_doc_id,
+                    text=note.content,
+                    metadata={
+                        "title": note.title,
+                        "source_type": "note",
+                        "source_id": str(note.id),
+                    },
+                )
+                db.add(note) # 변경사항 명시적 추가
+                print(f"[RAG] Linked Note {note.id} synced with recording title")
+                
+    except Exception as rag_err:
+        print(f"[RAG] Recording/Note 메타데이터 업데이트 실패: {rag_err}")
+
+    db.add(r) # 변경사항 명시적 추가
+    await db.commit()
+    await db.refresh(r)
+    return RecordingResponse(
+        id=r.id,
+        original_name=r.original_name,
+        transcript=r.transcript or "",
+        summary=r.summary or "",
+        key_points=r.key_points or "",
+        exam_points=r.exam_points or "",
+        status=r.status,
+        created_at=r.created_at,
+    )
 
 
 @router.delete("/{recording_id}")
