@@ -54,12 +54,21 @@ export interface Note {
   created_at: string | null;
 }
 
+export interface SelectedSource {
+  id: number;
+  title: string;
+  source_type: string;
+}
+
 // Chat
-export async function sendChatMessage(message: string): Promise<ChatMessage> {
+export async function sendChatMessage(message: string, selectedSources?: SelectedSource[]): Promise<ChatMessage> {
   const res = await fetch(`${API_BASE}/api/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({ 
+      message,
+      selected_sources: selectedSources || null
+    }),
   });
   return res.json();
 }
@@ -116,6 +125,15 @@ export async function deleteRecording(id: number): Promise<void> {
   await fetch(`${API_BASE}/api/recordings/${id}`, { method: "DELETE" });
 }
 
+export async function updateRecording(id: number, originalName: string): Promise<Recording> {
+  const res = await fetch(`${API_BASE}/api/recordings/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ original_name: originalName }),
+  });
+  return res.json();
+}
+
 // Notes
 export async function getNotes(): Promise<Note[]> {
   const res = await fetch(`${API_BASE}/api/notes`);
@@ -135,6 +153,15 @@ export async function generateNote(recordingId: number): Promise<Note> {
 
 export async function deleteNote(id: number): Promise<void> {
   await fetch(`${API_BASE}/api/notes/${id}`, { method: "DELETE" });
+}
+
+export async function updateNote(id: number, title: string): Promise<Note> {
+  const res = await fetch(`${API_BASE}/api/notes/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title }),
+  });
+  return res.json();
 }
 
 export async function exportNoteToNotion(noteId: number, apiKey: string, databaseId: string): Promise<{message: string, url: string}> {

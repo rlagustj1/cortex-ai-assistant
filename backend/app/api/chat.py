@@ -24,7 +24,8 @@ async def send_message(req: ChatRequest, db: AsyncSession = Depends(get_db)):
     await db.commit()
 
     # AI 응답 생성
-    ai_response = await chat_with_ai(req.message, history)
+    selected_sources = [s.model_dump() for s in req.selected_sources] if req.selected_sources else None
+    ai_response = await chat_with_ai(req.message, history, selected_sources)
 
     # AI 응답 저장
     assistant_msg = ChatMessage(role="assistant", content=ai_response["content"])

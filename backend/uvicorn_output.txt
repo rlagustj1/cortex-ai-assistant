@@ -1,0 +1,469 @@
+INFO:     Started server process [20184]
+INFO:     Waiting for application startup.
+F:\aiasisit\.venv\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (7.1.0)/charset_normalizer (3.4.6) doesn't match a supported version!
+  warnings.warn(
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+npm error code E404
+npm error 404 Not Found - GET https://registry.npmjs.org/@modelcontextprotocol%2fserver-sqlite - Not found
+npm error 404
+npm error 404  The requested resource '@modelcontextprotocol/server-sqlite@*' could not be found or you do not have permission to access it.
+npm error 404
+npm error 404 Note that you can also install from a
+npm error 404 tarball, folder, http url, or git url.
+npm error A complete log of this run can be found in: C:\Users\hyeon\AppData\Local\npm-cache\_logs\2026-03-24T14_42_15_183Z-debug-0.log
+Secure MCP Filesystem Server running on stdio
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+Client does not support MCP Roots, using allowed directories set from server args: [ 'F:\\aiasisit' ]
+[RAG] ChromaDB initialized at ./chroma_data
+[RAG] Collection 'cortex_knowledge' loaded with 17 documents
+[MCP] Failed to init sqlite server: Connection closed
+[MCP] Connected to server: fs
+[Cortex] Cortex AI Assistant Backend Started!
+INFO:     192.168.219.174:63489 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:53635 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:53971 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51437 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62688 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:52841 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62133 - "OPTIONS /api/recordings/11 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62133 - "DELETE /api/recordings/11 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51280 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62133 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:58696 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62733 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62410 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:52796 - "POST /api/recordings/upload HTTP/1.1" 200 OK
+[Whisper API] Transcribing: a7352687-915d-43f8-8393-aeb9d4197791_녹음 47.m4a (21.5 MB)
+INFO:     192.168.219.174:60071 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:52796 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:64816 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62486 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57086 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:63999 - "WebSocket /ws/tasks" [accepted]
+INFO:     192.168.219.174:61840 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     connection open
+INFO:     192.168.219.174:64875 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51396 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:52628 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:60230 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.219.174:49305 - "WebSocket /ws/tasks" [accepted]
+INFO:     192.168.219.174:56835 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     connection open
+INFO:     192.168.219.174:58737 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:60684 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51520 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51511 - "GET /api/chat/history HTTP/1.1" 200 OK
+Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionAddEvent: capture() takes 1 positional argument but 3 were given
+INFO:     connection closed
+[Whisper API] Transcription complete: 1126 segments
+[RAG] Recording 10 임베딩 완료
+INFO:     192.168.219.174:64659 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56716 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:54259 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50807 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56251 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51936 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57210 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:62942 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+[RAG] Note 4 임베딩 완료
+INFO:     192.168.219.174:61889 - "POST /api/notes/generate/10 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55469 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:61889 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:49667 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55549 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:64037 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62563 - "OPTIONS /api/notes/4/export/notion HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62563 - "POST /api/notes/4/export/notion HTTP/1.1" 400 Bad Request
+INFO:     192.168.219.174:62563 - "POST /api/notes/4/export/notion HTTP/1.1" 400 Bad Request
+INFO:     192.168.219.174:59909 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:54174 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:52503 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:53283 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:54228 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:63105 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:53726 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:55538 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:50981 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:59137 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:65130 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:60746 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:49675 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:56140 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:61786 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:50279 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:50279 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:60079 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:64104 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:51560 - "GET /api/recordings/audio/10 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:50453 - "POST /api/recordings/upload HTTP/1.1" 200 OK
+[Whisper API] Transcribing: 5ab36490-519a-4bd9-a875-4d8ef86287d8_녹음 33.m4a (20.6 MB)
+INFO:     192.168.219.174:50193 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50453 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:64174 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54309 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:64808 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54947 - "POST /api/recordings/upload HTTP/1.1" 200 OK
+[Whisper API] Transcribing: b895dcd6-4602-41b5-b776-4879c0ab219e_녹음 28.m4a (20.9 MB)
+INFO:     192.168.219.174:52081 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54947 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:60081 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:53325 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56921 - "GET /api/chat/history HTTP/1.1" 200 OK
+[Whisper API] Transcription complete: 1192 segments
+[RAG] Recording 11 임베딩 완료
+INFO:     192.168.219.174:55762 - "POST /api/recordings/upload HTTP/1.1" 200 OK
+[Whisper API] Transcribing: e54094f5-0365-4c83-a83a-aba9e72bd570_녹음 38.m4a (19.8 MB)
+INFO:     192.168.219.174:56944 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55762 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51824 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:52231 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:63196 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:52307 - "GET /api/recordings/audio/11 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:56891 - "GET /api/recordings/audio/11 HTTP/1.1" 206 Partial Content
+[RAG] Note 5 임베딩 완료
+INFO:     192.168.219.174:54456 - "POST /api/notes/generate/11 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55829 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54406 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54456 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59384 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59720 - "GET /api/recordings HTTP/1.1" 200 OK
+[Whisper API] Transcription complete: 1194 segments
+[RAG] Recording 12 임베딩 완료
+[Whisper API] Transcription complete: 1329 segments
+[RAG] Recording 13 임베딩 완료
+INFO:     192.168.219.174:50297 - "GET /api/recordings/audio/11 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:64111 - "GET /api/recordings/audio/11 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:62300 - "GET /api/recordings/audio/11 HTTP/1.1" 206 Partial Content
+INFO:     connection closed
+INFO:     192.168.219.174:54639 - "WebSocket /ws/tasks" [accepted]
+INFO:     192.168.219.174:60672 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     connection open
+INFO:     192.168.219.174:59412 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50774 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50061 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55567 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55307 - "GET /api/recordings/audio/13 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:49667 - "GET /api/recordings/audio/13 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:63338 - "GET /api/recordings/audio/12 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:53748 - "GET /api/recordings/audio/12 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:59856 - "POST /api/recordings/upload HTTP/1.1" 200 OK
+[Whisper API] Transcribing: 331f6aac-3b4a-4c84-ade5-4cf3f76b446e_녹음 22.m4a (19.7 MB)
+INFO:     192.168.219.174:64765 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59856 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55546 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:63903 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59930 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56147 - "POST /api/recordings/upload HTTP/1.1" 200 OK
+[Whisper API] Transcribing: 1c48abba-695e-477f-beb7-4b0f4e75fda9_녹음 30.m4a (18.9 MB)
+INFO:     192.168.219.174:51543 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56147 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:58023 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:65240 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57164 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     connection closed
+[Whisper API] Transcription complete: 236 segments
+[RAG] Recording 14 임베딩 완료
+INFO:     192.168.219.174:64828 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:53444 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:64625 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54067 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59007 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54399 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55999 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:61143 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:55241 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+[Whisper API] Transcription complete: 1174 segments
+[RAG] Recording 15 임베딩 완료
+INFO:     192.168.219.174:61563 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:58293 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:51837 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:57283 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:53817 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:53103 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:53103 - "GET /api/recordings/audio/12 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:55723 - "GET /api/recordings/audio/12 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:51054 - "GET /api/recordings/audio/12 HTTP/1.1" 206 Partial Content
+[RAG] Note 6 임베딩 완료
+INFO:     192.168.219.174:49327 - "POST /api/notes/generate/12 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:60863 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:58814 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51677 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50884 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:49327 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57669 - "GET /api/recordings/audio/13 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:61001 - "GET /api/recordings/audio/13 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:51041 - "GET /api/recordings/audio/13 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:61226 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:58124 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:54008 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:54008 - "GET /api/recordings/audio/15 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:52612 - "GET /api/recordings/audio/15 HTTP/1.1" 206 Partial Content
+[RAG] Note 7 임베딩 완료
+INFO:     192.168.219.174:55251 - "POST /api/notes/generate/13 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59138 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55251 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:65090 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59138 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:64034 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62900 - "GET /api/recordings/audio/14 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+[RAG] Note 8 임베딩 완료
+INFO:     192.168.219.174:51339 - "POST /api/notes/generate/14 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55105 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54309 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51339 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:58881 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55580 - "GET /api/chat/history HTTP/1.1" 200 OK
+[RAG] Note 9 임베딩 완료
+INFO:     192.168.219.174:54937 - "POST /api/notes/generate/15 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62465 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54937 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:61776 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:63768 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:60010 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:63011 - "OPTIONS /api/notes/4/export/notion HTTP/1.1" 200 OK
+INFO:     192.168.219.174:63011 - "POST /api/notes/4/export/notion HTTP/1.1" 400 Bad Request
+INFO:     connection closed
+INFO:     connection closed
+INFO:     192.168.219.174:50410 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54473 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:51889 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50256 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51889 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62641 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:58466 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57430 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50256 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:58466 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50410 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51889 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.219.174:63293 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:53615 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57923 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:64122 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55406 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:63662 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57796 - "GET /api/recordings/audio/15 HTTP/1.1" 206 Partial Content
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\hyeon\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+INFO:     192.168.219.174:52916 - "GET /api/recordings/audio/15 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:53386 - "GET /api/recordings/audio/15 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:55894 - "OPTIONS /api/recordings/15 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55894 - "PATCH /api/recordings/15 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:55894 - "OPTIONS /api/recordings/14 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55894 - "PATCH /api/recordings/14 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:55894 - "OPTIONS /api/recordings/13 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55894 - "PATCH /api/recordings/13 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:61691 - "OPTIONS /api/recordings/12 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:61691 - "PATCH /api/recordings/12 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:61691 - "OPTIONS /api/recordings/11 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:61691 - "PATCH /api/recordings/11 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:51163 - "OPTIONS /api/recordings/10 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51163 - "PATCH /api/recordings/10 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:56026 - "OPTIONS /api/notes/9 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56026 - "PATCH /api/notes/9 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:56026 - "OPTIONS /api/notes/8 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56026 - "PATCH /api/notes/8 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:56026 - "OPTIONS /api/notes/7 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56026 - "PATCH /api/notes/7 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:56026 - "OPTIONS /api/notes/6 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56026 - "PATCH /api/notes/6 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:56026 - "OPTIONS /api/notes/5 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56026 - "PATCH /api/notes/5 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:57646 - "OPTIONS /api/notes/4 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57646 - "PATCH /api/notes/4 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:52469 - "OPTIONS /api/chat HTTP/1.1" 200 OK
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+INFO:     192.168.219.174:52469 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     192.168.219.174:65397 - "POST /api/chat HTTP/1.1" 200 OK
+[AI Agent] 도구 실행 요청: fs__search_files({'path': './', 'pattern': '화학 수행평가'})
+[AI Agent] 도구 실행 완료: No matches found...
+INFO:     192.168.219.174:64734 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.219.174:56021 - "WebSocket /ws/tasks" [accepted]
+INFO:     192.168.219.174:53541 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     connection open
+INFO:     192.168.219.174:51956 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:61856 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62639 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:58227 - "GET /api/notes HTTP/1.1" 200 OK
+[AI Agent] 도구 실행 요청: fs__search_files({'path': './', 'pattern': '화학'})
+[AI Agent] 도구 실행 완료: No matches found...
+INFO:     192.168.219.174:53639 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.219.174:50295 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:64456 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:57700 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:65093 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:53854 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59900 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:60902 - "OPTIONS /api/chat HTTP/1.1" 200 OK
+[AI Agent] 도구 실행 요청: fs__search_files({'path': './', 'pattern': '화학', 'excludePatterns': []})
+[AI Agent] 도구 실행 완료: No matches found...
+INFO:     192.168.219.174:60902 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56273 - "OPTIONS /api/recordings/15 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56273 - "PATCH /api/recordings/15 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:56273 - "OPTIONS /api/recordings/14 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56273 - "PATCH /api/recordings/14 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:56273 - "OPTIONS /api/recordings/13 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:56273 - "PATCH /api/recordings/13 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:57483 - "GET /api/recordings/audio/12 HTTP/1.1" 206 Partial Content
+INFO:     192.168.219.174:51136 - "OPTIONS /api/recordings/12 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51136 - "PATCH /api/recordings/12 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:51136 - "OPTIONS /api/recordings/11 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51136 - "PATCH /api/recordings/11 HTTP/1.1" 405 Method Not Allowed
+INFO:     192.168.219.174:51136 - "OPTIONS /api/recordings/10 HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51136 - "PATCH /api/recordings/10 HTTP/1.1" 405 Method Not Allowed
+INFO:     connection closed
+INFO:     192.168.219.174:51849 - "WebSocket /ws/tasks" [accepted]
+INFO:     192.168.219.174:49167 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     connection open
+INFO:     192.168.219.174:51136 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:49179 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:55010 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:62444 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.219.174:53199 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:49160 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:60302 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:51533 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:54555 - "GET /api/recordings HTTP/1.1" 200 OK
+INFO:     192.168.219.174:50543 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.219.174:64992 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     192.168.219.174:57120 - "WebSocket /ws/tasks" [accepted]
+INFO:     connection open
+INFO:     192.168.219.174:51375 - "GET /api/schedules HTTP/1.1" 200 OK
+INFO:     192.168.219.174:59473 - "GET /api/chat/history HTTP/1.1" 200 OK
+INFO:     192.168.219.174:49725 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     192.168.219.174:64155 - "GET /api/recordings HTTP/1.1" 200 OK
